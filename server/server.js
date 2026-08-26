@@ -755,5 +755,8 @@ app.use((err, _req, res, _next) => {
   console.error(err);
   res.status(500).json({ error: 'Internal server error', code: 'INTERNAL_SERVER_ERROR' });
 });
+if (process.env.NODE_ENV !== 'production' || !process.env.NETLIFY) {
+  app.listen(PORT, '0.0.0.0', () => console.log(`Keerthi Motors server running on http://0.0.0.0:${PORT}`));
+}
 
-app.listen(PORT, '0.0.0.0', () => console.log(`Keerthi Motors server running on http://0.0.0.0:${PORT}`));
+export { app };
